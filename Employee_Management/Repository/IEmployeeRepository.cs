@@ -1,0 +1,13 @@
+﻿using Employee_Management.Models;
+
+namespace Employee_Management.Repository
+{
+    public interface IEmployeeRepository
+    {
+        Task<List<Employee>> GetAllAsync();
+        Task<Employee> GetByIdAsync(int id);
+        Task<Employee> AddAsync(Employee employee);
+        Task updateAsync(Employee employee);
+        Task DeleteAsync(int id);
+    }
+}
