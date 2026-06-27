@@ -7,7 +7,7 @@ namespace Employee_Management.Repository
         Task<List<Employee>> GetAllAsync();
         Task<Employee> GetByIdAsync(int id);
         Task<Employee> AddAsync(Employee employee);
-        Task updateAsync(Employee employee);
+        Task UpdateAsync(Employee employee);
         Task DeleteAsync(int id);
     }
 }

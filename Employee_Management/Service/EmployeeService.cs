@@ -1,4 +1,5 @@
-﻿using Employee_Management.Models;
+﻿using Employee_Management.DTOs;
+using Employee_Management.Models;
 using Employee_Management.Repository;
 
 namespace Employee_Management.Service
@@ -11,13 +12,30 @@ namespace Employee_Management.Service
             _repository = repository;
         }
 
-        public async Task<Employee> CreateEmployeeAsync(Employee employee)
+        public async Task<EmployeeResponseDto> CreateEmployeeAsync(EmployeeCreateDto dto)
         {
-            if(employee.Salary <= 0)
+            //if(employee.Salary <= 0)
+            //{
+            //    throw new Exception("Salary must be greater than zero");
+            //}
+            var employee = new Employee
             {
-                throw new Exception("Salary must be greater than zero");
-            }
-            return await _repository.AddAsync(employee);
+                Name = dto.Name,
+                Department = dto.Department,
+                Salary = dto.Salary
+            };            
+            
+            employee = await _repository.AddAsync(employee);
+
+            var response = new EmployeeResponseDto
+            {
+                Id = employee.Id,
+                Name = employee.Name,
+                Department = employee.Department,
+                Salary = employee.Salary
+            };
+
+            return response;
         }
 
         public async Task DeleteEmployeeAsync(int id)
@@ -30,14 +48,23 @@ namespace Employee_Management.Service
             return await _repository.GetByIdAsync(id);
         }
 
-        public async Task<List<Employee>> GetEmployeesAsync()
+        public async Task<List<EmployeeResponseDto>> GetEmployeesAsync()
         {
-            return await _repository.GetAllAsync();
+
+            var employees = await _repository.GetAllAsync();
+            var response = employees.Select(employee => new EmployeeResponseDto
+            {
+                Id = employee.Id,
+                Name = employee.Name,
+                Department = employee.Department,
+                Salary= employee.Salary
+            }).ToList();
+            return response;
         }
 
         public async Task UpdateEmployeeAsync(Employee employee)
         {
-            await _repository.updateAsync(employee);
+            await _repository.UpdateAsync(employee);
 
         }
     }

@@ -38,7 +38,7 @@ namespace Employee_Management.Repository
             return await _context.Employees.FindAsync(id);
         }
 
-        public async Task updateAsync(Employee employee)
+        public async Task UpdateAsync(Employee employee)
         {
             _context.Employees.Update(employee);
             await _context.SaveChangesAsync();
