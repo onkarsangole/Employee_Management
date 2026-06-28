@@ -1,4 +1,5 @@
 ﻿using Employee_Management.Data;
+using Employee_Management.DTOs;
 using Employee_Management.Models;
 using Employee_Management.Service;
 using Microsoft.AspNetCore.Http;
@@ -40,8 +41,8 @@ namespace Employee_Management.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(Employee employee) { 
-            var createEmployee = await _service.CreateEmployeeAsync(employee);
+        public async Task<IActionResult> Create(EmployeeCreateDto dto) { 
+            var createEmployee = await _service.CreateEmployeeAsync(dto);
             return CreatedAtAction(
                 nameof(GetById),
                 new { id = createEmployee.Id },
