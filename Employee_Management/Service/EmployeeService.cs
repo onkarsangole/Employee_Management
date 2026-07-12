@@ -57,9 +57,10 @@ namespace Employee_Management.Service
                 Id = employee.Id,
                 Name = employee.Name,
                 Department = employee.Department,
-                Salary= employee.Salary
+                Salary = employee.Salary
             }).ToList();
             return response;
+            //throw new Exception("Database connection failed.");
         }
 
         public async Task UpdateEmployeeAsync(Employee employee)

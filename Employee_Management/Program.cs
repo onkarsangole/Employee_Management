@@ -48,7 +48,8 @@ if (app.Environment.IsDevelopment())
 //{
 //    app.MapOpenApi();
 //}
-
+app.UseMiddleware<RequestLoggingMiddleware>();
+app.UseMiddleware<ExceptionMiddleware>();
 app.UseHttpsRedirection();
 app.UseCors("ReactPolicy");
 app.UseAuthorization();

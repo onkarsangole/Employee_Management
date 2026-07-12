@@ -9,24 +9,34 @@ namespace Employee_Management.Middleware
     public class RequestLoggingMiddleware
     {
         private readonly RequestDelegate _next;
+        private readonly ILogger<RequestLoggingMiddleware> _logger;
 
-        public RequestLoggingMiddleware(RequestDelegate next)
+        public RequestLoggingMiddleware(RequestDelegate next, ILogger<RequestLoggingMiddleware> logger)
         {
             _next = next;
+            _logger = logger;
         }
 
-        public Task Invoke(HttpContext httpContext)
+        public async Task InvokeAsync(HttpContext httpContext)
         {
+            var correlationId = Guid.NewGuid().ToString();
+            httpContext.Items["CorrelationId"] = correlationId;
+            httpContext.Response.Headers.Append("X-Correlation-ID", correlationId);
             var stopwatch = Stopwatch.StartNew();
-            Console.WriteLine($"Request DateTime: {DateTime.Now}");
-            Console.WriteLine($"Request: {httpContext.Request.Path}");
-            Console.WriteLine($"HTTP Method: {httpContext.Request.Method}");
-            return _next(httpContext);
+
+            _logger.LogInformation("Incoming Request | CorrelationId: {CorrelationId} | Method: {Method} | Path: {Path}",
+                correlationId,
+                httpContext.Request.Method,
+                httpContext.Request.Path);
+
+            await _next(httpContext);
+
             stopwatch.Stop();
-            Console.WriteLine($"Response Status: {httpContext.Response.StatusCode}");
-            Console.WriteLine($"Execution Time: {stopwatch.ElapsedMilliseconds} ms");
-            
-            
+
+            _logger.LogInformation("Outgoing Response | CorrelationId: {CorrelationId} | StatusCode: {StatusCode} | Time: {ElapsedMilliseconds} ms",
+                correlationId,
+                httpContext.Response.StatusCode,
+                stopwatch.ElapsedMilliseconds);
         }
     }
 
