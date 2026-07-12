@@ -20,6 +20,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+
 builder.Services.AddDbContext<ApplicationDbContext>(
     options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -35,6 +36,14 @@ builder.Services.AddCors(options =>
                   .AllowAnyHeader();
         });
 });
+
+var companyName = builder.Configuration["CompanySettings:ComanyName"];
+var location = builder.Configuration["CompanySettings:Location"];
+
+Console.WriteLine(companyName);
+Console.WriteLine(location);
+
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
